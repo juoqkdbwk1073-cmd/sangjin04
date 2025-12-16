@@ -1,0 +1,141 @@
+#include <iostream>
+using namespace std;
+
+
+void setPotion(int count, int* p_HPPotion, int* p_MPPotion)
+{
+	*p_HPPotion = count;
+	*p_MPPotion = count;
+}
+
+int main() {
+
+	bool attackUpUsed = false;
+	bool defenseUpUsed = false;
+
+	int hpPotion = 0;
+	int mpPotion = 0;
+
+	setPotion(5, &hpPotion, &mpPotion);
+
+	int status[4] = { 0, 0, 0, 0 };
+
+	while (true) {
+		cout << "HP와 MP를 입력하세요: ";
+		cin >> status[0] >> status[1];
+
+		if (status[0] > 50 && status[1] > 50) {
+			cout << "HP MP 설정 완료\n";
+			break;
+		}
+		cout << "HP와 MP는 50 초과여야합니다 다시 입력해주세요\n";
+	}
+
+	while (true) {
+		cout << "공격력과 방어력을 입력하세요: ";
+		cin >> status[2] >> status[3];
+
+		if (status[2] > 0 && status[3] > 0) {
+			cout << "공격력 방어력 설정 완료\n";
+			break;
+		}
+		cout << "공격력과 방어력은 0 초과여야합니다 다시 입력해주세요\n";
+	}
+	cout << "\n==== 스탯 설정완료 ====\n";
+	cout << "HP: "  << status[0] << endl;
+	cout << "MP: "  << status[1] << endl;
+	cout << "공격력: "  << status[2] << endl;
+	cout << "방어력: "  << status[3] << endl;
+
+	cout << "\n스탯 관리 시스템을 시작합니다\n" << endl;
+
+	cout << "HP,MP 포션이 5개씩 지급되었습니다\n" << endl;
+	cout << "1: HP UP" << endl;
+	cout << "2: MP UP" << endl;
+	cout << "3: 공격력 UP" << endl;
+	cout << "4: 방어력 UP" << endl;
+	cout << "5: 현재 능력치" << endl;
+	cout << "6: LEVEL UP" << endl;
+	cout << "0: 나가기" << endl;
+
+	while (true) {
+
+		int choice;
+		cin >> choice;			
+
+		if (choice == 1) {
+			if (hpPotion > 0) {
+				status[0] += 20;
+				hpPotion--;
+				cout << "HP가 20 증가했습니다. \n";
+				cout << "현재 HP:" << status[0] << endl;
+				cout << "남은 HP포션: " << hpPotion << endl;
+
+			}
+			else {
+				cout << "HP포션이 없습니다. \n";
+			}
+		}
+		else if (choice == 2) {
+			if (mpPotion > 0) {
+				status[1] += 20;
+				mpPotion--;
+				cout << "MP가 20 증가했습니다. \n";
+				cout << "현재 MP:" << status[1] << endl;
+				cout << "남은 MP포션: " << mpPotion << endl;
+
+			}
+			else {
+				cout << "MP포션이 없습니다. \n";
+
+			}
+		}
+		else if (choice == 3) {
+			if (attackUpUsed == false) {
+				status[2] *= 2;
+				attackUpUsed = true;
+				cout << "공격력이 2배증가했습니다!\n";
+				cout << "현재 공격력:" << status[2] << endl;
+			}
+			else {
+				cout << "공격력 증가는 이미 사용하셨습니다.\n";
+			}
+
+		}
+		else if (choice == 4) {
+			if (defenseUpUsed == false) {
+				status[3] *= 2;
+				defenseUpUsed = true;
+				cout << "방어력이 2배증가했습니다!\n";
+				cout << "현재 방어력:" << status[3] << endl;
+			}
+			else {
+				cout << "방어력 증가는 이미 사용하셨습니다.\n";
+			}
+
+		}
+		else if (choice == 5) {
+			cout << "현재 능력치:\n";
+			cout << "공격력:" << status[2];
+			cout << "방어력:" << status[3];
+
+		}
+		else if (choice == 6) {
+			hpPotion++;
+			mpPotion++;
+
+			cout << "레벨업했습니다!\n";
+			cout << "레벨업 보상으로 HP포션 + 1, MP포션 + 1 지급되었습니다.\n";
+			cout << "현재 보유중인 HP포션" << hpPotion << endl;
+			cout << "현재 보유중인 MP포션" << mpPotion << endl;
+
+		}
+		else if (choice == 0) {
+			cout << "프로그램을 종료합니다";
+
+			break;
+		}
+		else {
+
+		}
+	}
